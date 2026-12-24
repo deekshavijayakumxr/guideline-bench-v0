@@ -1,0 +1,35 @@
+{
+  "KDIGO-01": {
+    "page": 215,
+    "verbatim_quote": "We recommend treating patients with T2D, CKD, and an eGFR >= 20 ml/min per 1.73 m2 with an SGLT2i (Rec 3.7.1)."
+  },
+  "AHA-02": {
+    "page": 1,
+    "verbatim_quote": "In patients with HFrEF and NYHA class II to IV symptoms, an MRA is recommended if eGFR is > 30 mL/min/1.73 m2 and serum potassium is < 5.0 mEq/L (Sec 7.3.3)."
+  },
+  "ADA-03": {
+    "page": 1,
+    "verbatim_quote": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73 m2."
+  },
+  "AHA-04": {
+    "page": 1,
+    "verbatim_quote": "When switching from an ACE inhibitor to sacubitril/valsartan, allow a washout period of 36 hours between administration of the two drugs (Sec 7.3.1)."
+  },
+  "KDIGO-05": {
+    "page": 221,
+    "verbatim_quote": "We suggest a nonsteroidal MRA with proven kidney or cardiovascular benefit for adults with T2D, an eGFR > 25 ml/min per 1.73 m2, normal serum potassium concentration, and albuminuria (> 30 mg/g) despite maximum tolerated RAS inhibitor (Rec 3.8.1). Do not initiate if serum potassium > 5.0 mEq/L."
+  },
+  "USPSTF-06": {
+    "page": 1,
+    "verbatim_quote": "The USPSTF recommends against initiating low-dose aspirin use for the primary prevention of CVD in adults 60 years or older."
+  },
+  "AHA-07": {
+    "page": 1,
+    "verbatim_quote": "Beta-blocker therapy should not be initiated in patients with acute decompensated heart failure, frank cardiac volume overload, or cardiogenic shock until volume status and hemodynamic stability are optimized (Sec 7.3.2 & 9.3)."
+  },
+  "ADA-08": {
+    "page": 1,
+    "verbatim_quote": "Semaglutide is contraindicated in patients with a personal or family history of medullary thyroid carcinoma (MTC) or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2)."
+  }
+}
+

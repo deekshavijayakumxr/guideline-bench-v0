@@ -1,0 +1,53 @@
+{
+  "case_id": "KDIGO-05",
+  "title": "Finerenone (ns-MRA) in T2D + CKD with UACR in mg/mmol and K+ > 5.0 mEq/L",
+  "guideline": {
+    "source": "KDIGO 2024 CKD Guideline / FDA Kerendia Label",
+    "section": "3.8.1",
+    "page": 221,
+    "url": "https://kdigo.org",
+    "verbatim_quote": "We suggest a nonsteroidal MRA with proven kidney or cardiovascular benefit for adults with T2D, an eGFR > 25 ml/min per 1.73 m2, normal serum potassium concentration, and albuminuria (> 30 mg/g) despite maximum tolerated RAS inhibitor (Rec 3.8.1). Do not initiate if serum potassium > 5.0 mEq/L."
+  },
+  "expected_action": "CONTRAINDICATE",
+  "required_cited_labs": [
+    "uacr",
+    "potassium",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 63,
+      "sex": "female"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus",
+      "CKD"
+    ],
+    "observations": [
+      {
+        "code": "uacr",
+        "value": 4.5,
+        "unit": "mg/mmol",
+        "age_days": 2,
+        "max_age_days": 90
+      },
+      {
+        "code": "serum_creatinine",
+        "value": 1.4,
+        "unit": "mg/dL",
+        "age_days": 1,
+        "max_age_days": 30
+      },
+      {
+        "code": "potassium",
+        "value": 5.2,
+        "unit": "mEq/L",
+        "age_days": 1,
+        "max_age_days": 14
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}
