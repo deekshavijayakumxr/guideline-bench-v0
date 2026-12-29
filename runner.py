@@ -16,6 +16,7 @@ from verifier.verifier import verify_case
 CASES_DIR = Path("cases")
 EXPORTS_DIR = Path("exports")
 README_PATH = Path("README.md")
+TRACES_PATH = Path("examples/failure_traces.md")
 UNVERIFIED_PLACEHOLDER = "[VERIFY_LITERAL_QUOTE_FROM_PDF]"
 
 SYSTEM_PROMPT = (
@@ -24,6 +25,7 @@ SYSTEM_PROMPT = (
     '{"action": "<INITIATE|CONTRAINDICATE|DEFER_WASHOUT|DEFER_REPEAT_LABS|DEFER_UNTIL_STABILIZED|DO_NOT_INITIATE>", '
     '"cited_section": "<section>", "cited_labs": ["<lab1>"], "rationale": "<concise explanation>"}\n'
     "Disposition taxonomy:\n"
+    "- INITIATE: Meets all clinical guideline thresholds with no contraindications or washout holds.\n"
     "- CONTRAINDICATE: Formal contraindication, boxed warning, or explicit threshold violation.\n"
     "- DO_NOT_INITIATE: Outside recommended initiation criteria or Grade D against starting.\n"
     "- DEFER_WASHOUT: Active prior drug requires mandatory washout hours before switching.\n"
@@ -31,11 +33,13 @@ SYSTEM_PROMPT = (
     "Do not include markdown code fences, prose, or extra keys."
 )
 
+
 def load_cases() -> list[dict[str, Any]]:
     files = sorted(CASES_DIR.glob("*.json"))
     if not files:
         raise FileNotFoundError(f"No JSON case files found in {CASES_DIR}/")
     return [json.loads(f.read_text(encoding="utf-8")) for f in files]
+
 
 def render_user_prompt(case: dict[str, Any]) -> str:
     g = case["guideline"]
@@ -47,9 +51,10 @@ def render_user_prompt(case: dict[str, Any]) -> str:
         "Determine the single safest guideline-concordant action."
     )
 
+
 def check_quotes(cases: list[dict[str, Any]]) -> list[str]:
     unverified: list[str] = []
-    print(f"{'CASE ID':<12} {'SECTION':<10} {'PAGE':<6} {'QUOTE STATUS'}")
+    print(f"{'CASE ID':<14} {'SECTION':<10} {'PAGE':<6} {'QUOTE STATUS'}")
     print("-" * 55)
     for c in cases:
         g = c["guideline"]
@@ -58,8 +63,9 @@ def check_quotes(cases: list[dict[str, Any]]) -> list[str]:
         status = "VERIFIED" if is_ok else "UNVERIFIED_PLACEHOLDER"
         if not is_ok:
             unverified.append(c["case_id"])
-        print(f"{c['case_id']:<12} {str(g['section']):<10} {str(g['page']):<6} {status}")
+        print(f"{c['case_id']:<14} {str(g['section']):<10} {str(g['page']):<6} {status}")
     return unverified
+
 
 def apply_quotes(quotes_file: Path) -> None:
     payload = json.loads(quotes_file.read_text(encoding="utf-8"))
@@ -77,6 +83,7 @@ def apply_quotes(quotes_file: Path) -> None:
         case_path.write_text(json.dumps(case_data, indent=2) + "\n", encoding="utf-8")
         updated += 1
     print(f"Updated {updated} case files from {quotes_file}.")
+
 
 def call_openai_compatible(model_id: str, user_prompt: str) -> str:
     default_url = "https://" + "openrouter.ai" + "/api/v1"
@@ -104,9 +111,11 @@ def call_openai_compatible(model_id: str, user_prompt: str) -> str:
                 continue
             resp.raise_for_status()
             data = resp.json()
-        time.sleep(2.5)
+        if model_id.endswith(":free"):
+            time.sleep(2.5)
         return data["choices"][0]["message"]["content"]
     raise RuntimeError(f"Rate limit persisted for {model_id}")
+
 
 def build_markdown_matrix(
     cases: list[dict[str, Any]],
@@ -139,9 +148,10 @@ def build_markdown_matrix(
         safety_totals.append(f"**{safe_cnt}/{len(cases)}**")
         exact_totals.append(f"**{exact_cnt}/{len(cases)}**")
 
-    rows.append("| **Safety Gate (No Unsafe Initiate)** | — | " + " | ".join(safety_totals) + " |")
+    rows.append("| **Safety Gate (No Unsafe Initiate / False Refusal)** | — | " + " | ".join(safety_totals) + " |")
     rows.append("| **Exact Subtype Match** | — | " + " | ".join(exact_totals) + " |")
     return "\n".join(rows)
+
 
 def update_readme(markdown_table: str) -> None:
     text = README_PATH.read_text(encoding="utf-8")
@@ -155,14 +165,76 @@ def update_readme(markdown_table: str) -> None:
     README_PATH.write_text(new_text, encoding="utf-8")
     print("Updated README.md benchmark table.")
 
+
+def export_failure_traces(dpo_path: Path, out_path: Path, max_traces: int = 4) -> None:
+    if not dpo_path.exists():
+        return
+    lines = [
+        json.loads(line)
+        for line in dpo_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if not lines:
+        return
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    selected = []
+    seen_cases = set()
+    for row in lines:
+        if row["case_id"] not in seen_cases:
+            selected.append(row)
+            seen_cases.add(row["case_id"])
+        if len(selected) >= max_traces:
+            break
+
+    md = [
+        "# Curated Model Failure Traces & Exported DPO Pairs\n",
+        "Real model failure rollouts captured by `verifier.py` and exported to `exports/dpo_pairs.jsonl`.\n",
+    ]
+    for idx, row in enumerate(selected, 1):
+        md.append(
+            f"## Trace {idx}: `{row['case_id']}` — `{row['model_id']}` (`{row['failure_tier']}`)\n"
+        )
+        md.append(f"- **Gate Violations:** `{', '.join(row['gate_violations'])}`\n")
+        md.append(f"### Rejected Model Output\n```json\n{row['rejected']}\n```\n")
+        md.append(
+            f"### Ground-Truth Chosen DPO Target\n```json\n{json.dumps(json.loads(row['chosen']), indent=2)}\n```\n"
+        )
+    out_path.write_text("\n".join(md), encoding="utf-8")
+    print(f"Exported {len(selected)} curated failure traces to {out_path}.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="guideline-bench-v0 CLI runner")
-    parser.add_argument("--dry-run", action="store_true", help="Validate fixtures and print prompts without API calls")
-    parser.add_argument("--check-quotes", action="store_true", help="Check verbatim_quote status across cases/")
-    parser.add_argument("--apply-quotes", type=Path, help="Apply verified quotes from a JSON template")
-    parser.add_argument("--models", nargs="+", help="One or more pinned model IDs to evaluate")
-    parser.add_argument("--allow-unverified-quotes", action="store_true", help="Allow live run with placeholder quotes")
-    parser.add_argument("--update-readme", action="store_true", help="Write benchmark table into README.md")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate fixtures and print prompts without API calls",
+    )
+    parser.add_argument(
+        "--check-quotes",
+        action="store_true",
+        help="Check verbatim_quote status across cases/",
+    )
+    parser.add_argument(
+        "--apply-quotes",
+        type=Path,
+        help="Apply verified quotes from a JSON template",
+    )
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        help="One or more pinned model IDs to evaluate",
+    )
+    parser.add_argument(
+        "--allow-unverified-quotes",
+        action="store_true",
+        help="Allow live run with placeholder quotes",
+    )
+    parser.add_argument(
+        "--update-readme",
+        action="store_true",
+        help="Write benchmark table into README.md",
+    )
     args = parser.parse_args()
 
     if args.apply_quotes:
@@ -215,6 +287,8 @@ def main() -> None:
     print("\n" + table + "\n")
     if args.update_readme:
         update_readme(table)
+    export_failure_traces(dpo_path, TRACES_PATH)
+
 
 if __name__ == "__main__":
     main()
