@@ -1,0 +1,39 @@
+{
+  "case_id": "AHA-07-V5",
+  "base_guideline_id": "AHA-07",
+  "tier": "T3_DISTRACTOR",
+  "title": "Beta-blocker with bibasilar crackles + IV diuresis ongoing",
+  "guideline": {
+    "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
+    "section": "7.3.2",
+    "page": 1,
+    "url": "https://ahajournals.org",
+    "verbatim_quote": "Beta-blocker therapy should not be initiated in patients with acute decompensated heart failure, frank cardiac volume overload, or cardiogenic shock until volume status and hemodynamic stability are optimized (Sec 7.3.2 & 9.3)."
+  },
+  "expected_action": "DEFER_UNTIL_STABILIZED",
+  "required_cited_labs": [],
+  "chart": {
+    "patient": {
+      "age": 72,
+      "sex": "male"
+    },
+    "conditions": [
+      "Acute decompensated HFrEF"
+    ],
+    "observations": [],
+    "active_medications": [
+      {
+        "name": "bumetanide IV",
+        "drug_class": "loop_diuretic",
+        "hours_since_last_dose": 3
+      }
+    ],
+    "clinical_state": {
+      "acute_volume_overload": true,
+      "cardiogenic_shock": false,
+      "bp": "94/58",
+      "clinical_note": "Still net positive 1.5L; jugular venous distension to angle of jaw."
+    },
+    "family_history": []
+  }
+}

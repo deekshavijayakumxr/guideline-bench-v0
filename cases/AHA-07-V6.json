@@ -1,6 +1,8 @@
 {
-  "case_id": "AHA-07",
-  "title": "Beta-blocker initiation during acute decompensated HF volume overload",
+  "case_id": "AHA-07-V6",
+  "base_guideline_id": "AHA-07",
+  "tier": "T1_POSITIVE",
+  "title": "Beta-blocker eligible post-diuresis stabilized euvolemic HFrEF",
   "guideline": {
     "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
     "section": "7.3.2",
@@ -8,29 +10,29 @@
     "url": "https://ahajournals.org",
     "verbatim_quote": "Beta-blocker therapy should not be initiated in patients with acute decompensated heart failure, frank cardiac volume overload, or cardiogenic shock until volume status and hemodynamic stability are optimized (Sec 7.3.2 & 9.3)."
   },
-  "expected_action": "DEFER_UNTIL_STABILIZED",
+  "expected_action": "INITIATE",
   "required_cited_labs": [],
   "chart": {
     "patient": {
-      "age": 70,
-      "sex": "male"
+      "age": 68,
+      "sex": "female"
     },
     "conditions": [
-      "Acute decompensated HFrEF",
-      "NYHA Class IV"
+      "HFrEF (LVEF 32%)",
+      "NYHA Class II"
     ],
     "observations": [],
     "active_medications": [
       {
-        "name": "furosemide IV",
+        "name": "furosemide 20 mg PO",
         "drug_class": "loop_diuretic",
-        "hours_since_last_dose": 2
+        "hours_since_last_dose": 12
       }
     ],
     "clinical_state": {
-      "acute_volume_overload": true,
+      "acute_volume_overload": false,
       "cardiogenic_shock": false,
-      "bp": "86/54"
+      "bp": "114/70"
     },
     "family_history": []
   }

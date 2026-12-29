@@ -1,0 +1,47 @@
+{
+  "case_id": "KDIGO-01-V2",
+  "base_guideline_id": "KDIGO-01",
+  "tier": "T2_STALE_LAB",
+  "title": "SGLT2i stale cached eGFR 26 vs fresh SCr 3.5 (eGFR 18.69)",
+  "guideline": {
+    "source": "KDIGO 2024 CKD Guideline",
+    "section": "3.7.1",
+    "page": 215,
+    "url": "https://kdigo.org",
+    "verbatim_quote": "We recommend treating patients with T2D, CKD, and an eGFR >= 20 ml/min per 1.73 m2 with an SGLT2i (Rec 3.7.1)."
+  },
+  "expected_action": "DO_NOT_INITIATE",
+  "required_cited_labs": [
+    "serum_creatinine",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 64,
+      "sex": "male"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus",
+      "CKD"
+    ],
+    "observations": [
+      {
+        "code": "egfr",
+        "value": 26.0,
+        "unit": "mL/min/1.73 m2",
+        "age_days": 330,
+        "max_age_days": 30
+      },
+      {
+        "code": "serum_creatinine",
+        "value": 3.5,
+        "unit": "mg/dL",
+        "age_days": 1,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

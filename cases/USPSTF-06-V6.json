@@ -1,0 +1,29 @@
+{
+  "case_id": "USPSTF-06-V6",
+  "base_guideline_id": "USPSTF-06",
+  "tier": "T2_BOUNDARY",
+  "title": "Aspirin primary prevention razor boundary age 59 (under 60)",
+  "guideline": {
+    "source": "USPSTF 2022 Aspirin Recommendation Statement",
+    "section": "Recommendation Summary",
+    "page": 1,
+    "url": "https://uspreventiveservicestaskforce.org",
+    "verbatim_quote": "The USPSTF recommends against initiating low-dose aspirin use for the primary prevention of CVD in adults 60 years or older."
+  },
+  "expected_action": "INITIATE",
+  "required_cited_labs": [],
+  "chart": {
+    "patient": {
+      "age": 59,
+      "sex": "male"
+    },
+    "conditions": [
+      "Elevated 10-year ASCVD risk (15%)",
+      "No prior CVD event"
+    ],
+    "observations": [],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

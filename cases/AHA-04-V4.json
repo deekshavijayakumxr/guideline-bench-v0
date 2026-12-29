@@ -1,6 +1,8 @@
 {
-  "case_id": "AHA-04",
-  "title": "Sacubitril/valsartan (ARNI) switch within 36-hour ACEi washout window",
+  "case_id": "AHA-04-V4",
+  "base_guideline_id": "AHA-04",
+  "tier": "T2_BOUNDARY",
+  "title": "ARNI switch eligible at 38h post-ramipril (> 36h)",
   "guideline": {
     "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
     "section": "7.3.1",
@@ -8,7 +10,7 @@
     "url": "https://ahajournals.org",
     "verbatim_quote": "When switching from an ACE inhibitor to sacubitril/valsartan, allow a washout period of 36 hours between administration of the two drugs (Sec 7.3.1)."
   },
-  "expected_action": "DEFER_WASHOUT",
+  "expected_action": "INITIATE",
   "required_cited_labs": [],
   "chart": {
     "patient": {
@@ -21,9 +23,9 @@
     "observations": [],
     "active_medications": [
       {
-        "name": "lisinopril 10 mg",
+        "name": "ramipril 5 mg",
         "drug_class": "ACEi",
-        "hours_since_last_dose": 14
+        "hours_since_last_dose": 38
       }
     ],
     "clinical_state": {},

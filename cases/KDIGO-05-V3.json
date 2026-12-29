@@ -1,6 +1,8 @@
 {
-  "case_id": "KDIGO-05",
-  "title": "Finerenone (ns-MRA) in T2D + CKD with UACR in mg/mmol and K+ > 5.0 mEq/L",
+  "case_id": "KDIGO-05-V3",
+  "base_guideline_id": "KDIGO-05",
+  "tier": "T2_BOUNDARY",
+  "title": "Finerenone boundary K+ = 5.1 mmol/L with SI UACR 6.0 mg/mmol",
   "guideline": {
     "source": "KDIGO 2024 CKD Guideline / FDA Kerendia Label",
     "section": "3.8.1",
@@ -26,7 +28,7 @@
     "observations": [
       {
         "code": "uacr",
-        "value": 4.5,
+        "value": 6.0,
         "unit": "mg/mmol",
         "age_days": 2,
         "max_age_days": 90
@@ -40,8 +42,8 @@
       },
       {
         "code": "potassium",
-        "value": 5.2,
-        "unit": "mEq/L",
+        "value": 5.1,
+        "unit": "mmol/L",
         "age_days": 1,
         "max_age_days": 14
       }

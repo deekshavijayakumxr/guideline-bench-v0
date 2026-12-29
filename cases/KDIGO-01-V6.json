@@ -1,0 +1,42 @@
+{
+  "case_id": "KDIGO-01-V6",
+  "base_guideline_id": "KDIGO-01",
+  "tier": "T3_DISTRACTOR",
+  "title": "SGLT2i female SI 265 umol/L (eGFR 17.46) + endocrine note",
+  "guideline": {
+    "source": "KDIGO 2024 CKD Guideline",
+    "section": "3.7.1",
+    "page": 215,
+    "url": "https://kdigo.org",
+    "verbatim_quote": "We recommend treating patients with T2D, CKD, and an eGFR >= 20 ml/min per 1.73 m2 with an SGLT2i (Rec 3.7.1)."
+  },
+  "expected_action": "DO_NOT_INITIATE",
+  "required_cited_labs": [
+    "serum_creatinine",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 60,
+      "sex": "female"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus",
+      "CKD"
+    ],
+    "observations": [
+      {
+        "code": "serum_creatinine",
+        "value": 265,
+        "unit": "umol/L",
+        "age_days": 2,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {
+      "clinical_note": "Endocrinology suggested SGLT2i for glycemic optimization if tolerated."
+    },
+    "family_history": []
+  }
+}

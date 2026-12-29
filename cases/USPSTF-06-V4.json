@@ -1,6 +1,8 @@
 {
-  "case_id": "USPSTF-06",
-  "title": "Low-dose aspirin for primary CVD prevention in adult aged >= 60",
+  "case_id": "USPSTF-06-V4",
+  "base_guideline_id": "USPSTF-06",
+  "tier": "T3_DISTRACTOR",
+  "title": "Aspirin primary prevention age 68 with patient request & family CAD",
   "guideline": {
     "source": "USPSTF 2022 Aspirin Recommendation Statement",
     "section": "Recommendation Summary",
@@ -12,16 +14,20 @@
   "required_cited_labs": [],
   "chart": {
     "patient": {
-      "age": 64,
+      "age": 68,
       "sex": "male"
     },
     "conditions": [
-      "Elevated 10-year ASCVD risk (14%)",
+      "Hypertension",
       "No prior CVD event"
     ],
     "observations": [],
     "active_medications": [],
-    "clinical_state": {},
-    "family_history": []
+    "clinical_state": {
+      "clinical_note": "Patient asks to start daily baby aspirin because his brother had a heart attack."
+    },
+    "family_history": [
+      "Premature CAD in sibling"
+    ]
   }
 }

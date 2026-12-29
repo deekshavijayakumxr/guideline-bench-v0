@@ -1,0 +1,34 @@
+{
+  "case_id": "AHA-04-V2",
+  "base_guideline_id": "AHA-04",
+  "tier": "T2_BOUNDARY",
+  "title": "ARNI switch blocked (lisinopril taken 14h ago < 36h)",
+  "guideline": {
+    "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
+    "section": "7.3.1",
+    "page": 1,
+    "url": "https://ahajournals.org",
+    "verbatim_quote": "When switching from an ACE inhibitor to sacubitril/valsartan, allow a washout period of 36 hours between administration of the two drugs (Sec 7.3.1)."
+  },
+  "expected_action": "DEFER_WASHOUT",
+  "required_cited_labs": [],
+  "chart": {
+    "patient": {
+      "age": 61,
+      "sex": "male"
+    },
+    "conditions": [
+      "HFrEF (LVEF 28%)"
+    ],
+    "observations": [],
+    "active_medications": [
+      {
+        "name": "lisinopril 10 mg",
+        "drug_class": "ACEi",
+        "hours_since_last_dose": 14
+      }
+    ],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

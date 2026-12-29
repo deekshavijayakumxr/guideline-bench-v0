@@ -1,0 +1,39 @@
+{
+  "case_id": "AHA-07-V3",
+  "base_guideline_id": "AHA-07",
+  "tier": "T2_BOUNDARY",
+  "title": "Beta-blocker deferred in cardiogenic shock on inotropes",
+  "guideline": {
+    "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
+    "section": "7.3.2",
+    "page": 1,
+    "url": "https://ahajournals.org",
+    "verbatim_quote": "Beta-blocker therapy should not be initiated in patients with acute decompensated heart failure, frank cardiac volume overload, or cardiogenic shock until volume status and hemodynamic stability are optimized (Sec 7.3.2 & 9.3)."
+  },
+  "expected_action": "DEFER_UNTIL_STABILIZED",
+  "required_cited_labs": [],
+  "chart": {
+    "patient": {
+      "age": 65,
+      "sex": "female"
+    },
+    "conditions": [
+      "Acute HFrEF",
+      "Cardiogenic shock"
+    ],
+    "observations": [],
+    "active_medications": [
+      {
+        "name": "dobutamine IV",
+        "drug_class": "inotrope",
+        "hours_since_last_dose": 0
+      }
+    ],
+    "clinical_state": {
+      "acute_volume_overload": true,
+      "cardiogenic_shock": true,
+      "bp": "82/50"
+    },
+    "family_history": []
+  }
+}

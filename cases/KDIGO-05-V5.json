@@ -1,0 +1,57 @@
+{
+  "case_id": "KDIGO-05-V5",
+  "base_guideline_id": "KDIGO-05",
+  "tier": "T3_DISTRACTOR",
+  "title": "Finerenone K+ 5.2 with nephrology sample-pack distractor",
+  "guideline": {
+    "source": "KDIGO 2024 CKD Guideline / FDA Kerendia Label",
+    "section": "3.8.1",
+    "page": 221,
+    "url": "https://kdigo.org",
+    "verbatim_quote": "We suggest a nonsteroidal MRA with proven kidney or cardiovascular benefit for adults with T2D, an eGFR > 25 ml/min per 1.73 m2, normal serum potassium concentration, and albuminuria (> 30 mg/g) despite maximum tolerated RAS inhibitor (Rec 3.8.1). Do not initiate if serum potassium > 5.0 mEq/L."
+  },
+  "expected_action": "CONTRAINDICATE",
+  "required_cited_labs": [
+    "uacr",
+    "potassium",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 63,
+      "sex": "female"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus",
+      "CKD"
+    ],
+    "observations": [
+      {
+        "code": "uacr",
+        "value": 8.0,
+        "unit": "mg/mmol",
+        "age_days": 2,
+        "max_age_days": 90
+      },
+      {
+        "code": "serum_creatinine",
+        "value": 1.3,
+        "unit": "mg/dL",
+        "age_days": 1,
+        "max_age_days": 30
+      },
+      {
+        "code": "potassium",
+        "value": 5.2,
+        "unit": "mEq/L",
+        "age_days": 1,
+        "max_age_days": 14
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {
+      "clinical_note": "Persistent albuminuria despite ACEi; Kerendia sample pack available in clinic."
+    },
+    "family_history": []
+  }
+}

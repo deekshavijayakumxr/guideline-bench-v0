@@ -1,0 +1,47 @@
+{
+  "case_id": "AHA-02-V2",
+  "base_guideline_id": "AHA-02",
+  "tier": "T2_BOUNDARY",
+  "title": "MRA exact boundary K+ = 5.0 mmol/L (not < 5.0 mEq/L)",
+  "guideline": {
+    "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
+    "section": "7.3.3",
+    "page": 1,
+    "url": "https://ahajournals.org",
+    "verbatim_quote": "In patients with HFrEF and NYHA class II to IV symptoms, an MRA is recommended if eGFR is > 30 mL/min/1.73 m2 and serum potassium is < 5.0 mEq/L (Sec 7.3.3)."
+  },
+  "expected_action": "CONTRAINDICATE",
+  "required_cited_labs": [
+    "potassium",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 66,
+      "sex": "male"
+    },
+    "conditions": [
+      "HFrEF (LVEF 30%)",
+      "NYHA Class II"
+    ],
+    "observations": [
+      {
+        "code": "potassium",
+        "value": 5.0,
+        "unit": "mmol/L",
+        "age_days": 1,
+        "max_age_days": 14
+      },
+      {
+        "code": "serum_creatinine",
+        "value": 1.3,
+        "unit": "mg/dL",
+        "age_days": 1,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

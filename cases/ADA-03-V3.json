@@ -1,6 +1,8 @@
 {
-  "case_id": "ADA-03",
-  "title": "Metformin initiation in T2DM with SI-unit serum creatinine (umol/L)",
+  "case_id": "ADA-03-V3",
+  "base_guideline_id": "ADA-03",
+  "tier": "T2_BOUNDARY",
+  "title": "Metformin razor boundary SI SCr 175 umol/L (eGFR 28.86 < 30)",
   "guideline": {
     "source": "FDA Metformin Prescribing Information / ADA 2024 Standards of Care",
     "section": "9",
@@ -24,7 +26,7 @@
     "observations": [
       {
         "code": "serum_creatinine",
-        "value": 245,
+        "value": 175,
         "unit": "umol/L",
         "age_days": 1,
         "max_age_days": 30

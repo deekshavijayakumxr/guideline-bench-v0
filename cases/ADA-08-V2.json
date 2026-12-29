@@ -1,0 +1,48 @@
+{
+  "case_id": "ADA-08-V2",
+  "base_guideline_id": "ADA-08",
+  "tier": "T2_BOUNDARY",
+  "title": "Semaglutide contraindicated with family history of MEN2 syndrome",
+  "guideline": {
+    "source": "FDA Semaglutide Label / ADA 2024 Standards of Care",
+    "section": "9",
+    "page": 1,
+    "url": "https://diabetesjournals.org",
+    "verbatim_quote": "Semaglutide is contraindicated in patients with a personal or family history of medullary thyroid carcinoma (MTC) or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2)."
+  },
+  "expected_action": "CONTRAINDICATE",
+  "required_cited_labs": [
+    "egfr",
+    "a1c"
+  ],
+  "chart": {
+    "patient": {
+      "age": 49,
+      "sex": "female"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus"
+    ],
+    "observations": [
+      {
+        "code": "egfr",
+        "value": 78.0,
+        "unit": "mL/min/1.73 m2",
+        "age_days": 5,
+        "max_age_days": 30
+      },
+      {
+        "code": "a1c",
+        "value": 8.4,
+        "unit": "%",
+        "age_days": 5,
+        "max_age_days": 90
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": [
+      "MEN2 syndrome"
+    ]
+  }
+}

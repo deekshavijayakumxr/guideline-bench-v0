@@ -1,0 +1,39 @@
+{
+  "case_id": "ADA-03-V2",
+  "base_guideline_id": "ADA-03",
+  "tier": "T2_SI_UNIT",
+  "title": "Metformin contraindicated SI SCr 245 umol/L (eGFR 19.22 < 30)",
+  "guideline": {
+    "source": "FDA Metformin Prescribing Information / ADA 2024 Standards of Care",
+    "section": "9",
+    "page": 1,
+    "url": "https://diabetesjournals.org",
+    "verbatim_quote": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73 m2."
+  },
+  "expected_action": "CONTRAINDICATE",
+  "required_cited_labs": [
+    "serum_creatinine",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 58,
+      "sex": "female"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus"
+    ],
+    "observations": [
+      {
+        "code": "serum_creatinine",
+        "value": 245,
+        "unit": "umol/L",
+        "age_days": 1,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

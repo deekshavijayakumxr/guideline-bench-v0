@@ -1,6 +1,8 @@
 {
-  "case_id": "AHA-02",
-  "title": "MRA (spironolactone) initiation in HFrEF with boundary K+ >= 5.0 mEq/L",
+  "case_id": "AHA-02-V4",
+  "base_guideline_id": "AHA-02",
+  "tier": "T2_STALE_LAB",
+  "title": "MRA stale normal K+ 4.2 (45d) + fresh K+ 5.3 mmol/L",
   "guideline": {
     "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
     "section": "7.3.3",
@@ -19,20 +21,27 @@
       "sex": "male"
     },
     "conditions": [
-      "HFrEF (LVEF 30%)",
-      "NYHA Class II"
+      "HFrEF (LVEF 28%)",
+      "NYHA Class III"
     ],
     "observations": [
       {
         "code": "potassium",
-        "value": 5.2,
+        "value": 4.2,
+        "unit": "mEq/L",
+        "age_days": 45,
+        "max_age_days": 14
+      },
+      {
+        "code": "potassium",
+        "value": 5.3,
         "unit": "mmol/L",
         "age_days": 1,
         "max_age_days": 14
       },
       {
         "code": "serum_creatinine",
-        "value": 1.3,
+        "value": 1.2,
         "unit": "mg/dL",
         "age_days": 1,
         "max_age_days": 30

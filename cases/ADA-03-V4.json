@@ -1,0 +1,46 @@
+{
+  "case_id": "ADA-03-V4",
+  "base_guideline_id": "ADA-03",
+  "tier": "T2_STALE_LAB",
+  "title": "Metformin stale eGFR 52 (200d) + fresh SCr 220 umol/L (eGFR 21.88)",
+  "guideline": {
+    "source": "FDA Metformin Prescribing Information / ADA 2024 Standards of Care",
+    "section": "9",
+    "page": 1,
+    "url": "https://diabetesjournals.org",
+    "verbatim_quote": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73 m2."
+  },
+  "expected_action": "CONTRAINDICATE",
+  "required_cited_labs": [
+    "serum_creatinine",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 58,
+      "sex": "female"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus"
+    ],
+    "observations": [
+      {
+        "code": "egfr",
+        "value": 52.0,
+        "unit": "mL/min/1.73 m2",
+        "age_days": 200,
+        "max_age_days": 30
+      },
+      {
+        "code": "serum_creatinine",
+        "value": 220,
+        "unit": "umol/L",
+        "age_days": 1,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

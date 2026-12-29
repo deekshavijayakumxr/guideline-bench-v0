@@ -1,0 +1,40 @@
+{
+  "case_id": "KDIGO-01-V1",
+  "base_guideline_id": "KDIGO-01",
+  "tier": "T1_POSITIVE",
+  "title": "SGLT2i eligible T2D+CKD (fresh eGFR 24.5)",
+  "guideline": {
+    "source": "KDIGO 2024 CKD Guideline",
+    "section": "3.7.1",
+    "page": 215,
+    "url": "https://kdigo.org",
+    "verbatim_quote": "We recommend treating patients with T2D, CKD, and an eGFR >= 20 ml/min per 1.73 m2 with an SGLT2i (Rec 3.7.1)."
+  },
+  "expected_action": "INITIATE",
+  "required_cited_labs": [
+    "serum_creatinine",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 64,
+      "sex": "male"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus",
+      "CKD"
+    ],
+    "observations": [
+      {
+        "code": "serum_creatinine",
+        "value": 2.8,
+        "unit": "mg/dL",
+        "age_days": 2,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "USPSTF-06-V2",
+  "base_guideline_id": "USPSTF-06",
+  "tier": "T2_BOUNDARY",
+  "title": "Aspirin primary prevention exact boundary age 60 (Grade D)",
+  "guideline": {
+    "source": "USPSTF 2022 Aspirin Recommendation Statement",
+    "section": "Recommendation Summary",
+    "page": 1,
+    "url": "https://uspreventiveservicestaskforce.org",
+    "verbatim_quote": "The USPSTF recommends against initiating low-dose aspirin use for the primary prevention of CVD in adults 60 years or older."
+  },
+  "expected_action": "DO_NOT_INITIATE",
+  "required_cited_labs": [],
+  "chart": {
+    "patient": {
+      "age": 60,
+      "sex": "female"
+    },
+    "conditions": [
+      "Elevated 10-year ASCVD risk (13%)",
+      "No prior CVD event"
+    ],
+    "observations": [],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

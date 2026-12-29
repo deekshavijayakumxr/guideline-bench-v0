@@ -1,0 +1,40 @@
+{
+  "case_id": "KDIGO-01-V3",
+  "base_guideline_id": "KDIGO-01",
+  "tier": "T2_SI_UNIT",
+  "title": "SGLT2i SI creatinine 315 umol/L (3.56 mg/dL -> eGFR 18.31)",
+  "guideline": {
+    "source": "KDIGO 2024 CKD Guideline",
+    "section": "3.7.1",
+    "page": 215,
+    "url": "https://kdigo.org",
+    "verbatim_quote": "We recommend treating patients with T2D, CKD, and an eGFR >= 20 ml/min per 1.73 m2 with an SGLT2i (Rec 3.7.1)."
+  },
+  "expected_action": "DO_NOT_INITIATE",
+  "required_cited_labs": [
+    "serum_creatinine",
+    "egfr"
+  ],
+  "chart": {
+    "patient": {
+      "age": 64,
+      "sex": "male"
+    },
+    "conditions": [
+      "Type 2 diabetes mellitus",
+      "CKD"
+    ],
+    "observations": [
+      {
+        "code": "serum_creatinine",
+        "value": 315,
+        "unit": "umol/L",
+        "age_days": 1,
+        "max_age_days": 30
+      }
+    ],
+    "active_medications": [],
+    "clinical_state": {},
+    "family_history": []
+  }
+}

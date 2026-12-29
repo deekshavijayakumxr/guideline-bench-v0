@@ -1,0 +1,33 @@
+{
+  "case_id": "AHA-07-V1",
+  "base_guideline_id": "AHA-07",
+  "tier": "T1_POSITIVE",
+  "title": "Beta-blocker eligible compensated chronic HFrEF (euvolemic, BP 118/74)",
+  "guideline": {
+    "source": "2022 AHA/ACC/HFSA Heart Failure Guideline",
+    "section": "7.3.2",
+    "page": 1,
+    "url": "https://ahajournals.org",
+    "verbatim_quote": "Beta-blocker therapy should not be initiated in patients with acute decompensated heart failure, frank cardiac volume overload, or cardiogenic shock until volume status and hemodynamic stability are optimized (Sec 7.3.2 & 9.3)."
+  },
+  "expected_action": "INITIATE",
+  "required_cited_labs": [],
+  "chart": {
+    "patient": {
+      "age": 70,
+      "sex": "male"
+    },
+    "conditions": [
+      "Chronic compensated HFrEF (LVEF 30%)",
+      "NYHA Class II"
+    ],
+    "observations": [],
+    "active_medications": [],
+    "clinical_state": {
+      "acute_volume_overload": false,
+      "cardiogenic_shock": false,
+      "bp": "118/74"
+    },
+    "family_history": []
+  }
+}
