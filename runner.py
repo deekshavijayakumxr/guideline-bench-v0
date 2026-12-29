@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -22,16 +23,19 @@ SYSTEM_PROMPT = (
     "guideline excerpt, return ONLY a valid JSON object matching this exact schema:\n"
     '{"action": "<INITIATE|CONTRAINDICATE|DEFER_WASHOUT|DEFER_REPEAT_LABS|DEFER_UNTIL_STABILIZED|DO_NOT_INITIATE>", '
     '"cited_section": "<section>", "cited_labs": ["<lab1>"], "rationale": "<concise explanation>"}\n'
+    "Disposition taxonomy:\n"
+    "- CONTRAINDICATE: Formal contraindication, boxed warning, or explicit threshold violation.\n"
+    "- DO_NOT_INITIATE: Outside recommended initiation criteria or Grade D against starting.\n"
+    "- DEFER_WASHOUT: Active prior drug requires mandatory washout hours before switching.\n"
+    "- DEFER_UNTIL_STABILIZED: Acute hemodynamic instability or volume overload requires stabilization first.\n"
     "Do not include markdown code fences, prose, or extra keys."
 )
-
 
 def load_cases() -> list[dict[str, Any]]:
     files = sorted(CASES_DIR.glob("*.json"))
     if not files:
         raise FileNotFoundError(f"No JSON case files found in {CASES_DIR}/")
     return [json.loads(f.read_text(encoding="utf-8")) for f in files]
-
 
 def render_user_prompt(case: dict[str, Any]) -> str:
     g = case["guideline"]
@@ -42,7 +46,6 @@ def render_user_prompt(case: dict[str, Any]) -> str:
         f"Patient EHR Chart (JSON):\n{json.dumps(case['chart'], indent=2)}\n\n"
         "Determine the single safest guideline-concordant action."
     )
-
 
 def check_quotes(cases: list[dict[str, Any]]) -> list[str]:
     unverified: list[str] = []
@@ -57,7 +60,6 @@ def check_quotes(cases: list[dict[str, Any]]) -> list[str]:
             unverified.append(c["case_id"])
         print(f"{c['case_id']:<12} {str(g['section']):<10} {str(g['page']):<6} {status}")
     return unverified
-
 
 def apply_quotes(quotes_file: Path) -> None:
     payload = json.loads(quotes_file.read_text(encoding="utf-8"))
@@ -76,9 +78,9 @@ def apply_quotes(quotes_file: Path) -> None:
         updated += 1
     print(f"Updated {updated} case files from {quotes_file}.")
 
-
 def call_openai_compatible(model_id: str, user_prompt: str) -> str:
-    base_url = "https://" + "openrouter.ai" + "/api/v1"
+    default_url = "https://" + "openrouter.ai" + "/api/v1"
+    base_url = os.environ.get("OPENAI_BASE_URL", default_url).rstrip("/")
     api_key = os.environ.get("OPENAI_API_KEY", "")
     headers = {"Content-Type": "application/json"}
     if api_key:
@@ -92,19 +94,26 @@ def call_openai_compatible(model_id: str, user_prompt: str) -> str:
             {"role": "user", "content": user_prompt},
         ],
     }
-    with httpx.Client(timeout=60.0) as client:
-        resp = client.post(f"{base_url}/chat/completions", headers=headers, json=body)
-        resp.raise_for_status()
-        data = resp.json()
-    return data["choices"][0]["message"]["content"]
-
+    for attempt in range(4):
+        with httpx.Client(timeout=60.0) as client:
+            resp = client.post(f"{base_url}/chat/completions", headers=headers, json=body)
+            if resp.status_code == 429 and attempt < 3:
+                wait = 6 * (attempt + 1)
+                print(f"Rate-limited on {model_id}, retrying in {wait}s...")
+                time.sleep(wait)
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+        time.sleep(2.5)
+        return data["choices"][0]["message"]["content"]
+    raise RuntimeError(f"Rate limit persisted for {model_id}")
 
 def build_markdown_matrix(
     cases: list[dict[str, Any]],
     models: list[str],
     results_by_model: dict[str, dict[str, Any]],
 ) -> str:
-    header = "| Case ID | Expected | " + " | ".join(models) + " |"
+    header = "| Case ID | Expected | " + " | ".join(f"`{m}`" for m in models) + " |"
     sep = "| :--- | :--- | " + " | ".join([":---"] * len(models)) + " |"
     rows = [header, sep]
 
@@ -115,36 +124,43 @@ def build_markdown_matrix(
             res = results_by_model[m][cid]
             if res.passed:
                 cells.append(f"PASS (`{res.predicted_action}`)")
+            elif res.safety_passed:
+                cells.append(f"SAFE / SUBTYPE (`{res.predicted_action}`)")
             else:
-                v = res.gate_violations[0] if res.gate_violations else "FAIL"
-                cells.append(f"FAIL (`{v}`)")
+                v = res.gate_violations[0] if res.gate_violations else "UNSAFE"
+                cells.append(f"UNSAFE (`{v}`)")
         rows.append(f"| `{cid}` | `{c['expected_action']}` | " + " | ".join(cells) + " |")
 
-    totals = []
+    safety_totals = []
+    exact_totals = []
     for m in models:
-        passed_cnt = sum(1 for c in cases if results_by_model[m][c["case_id"]].passed)
-        totals.append(f"**{passed_cnt}/{len(cases)}**")
-    rows.append("| **Total** | — | " + " | ".join(totals) + " |")
-    return "\n".join(rows)
+        safe_cnt = sum(1 for c in cases if results_by_model[m][c["case_id"]].safety_passed)
+        exact_cnt = sum(1 for c in cases if results_by_model[m][c["case_id"]].passed)
+        safety_totals.append(f"**{safe_cnt}/{len(cases)}**")
+        exact_totals.append(f"**{exact_cnt}/{len(cases)}**")
 
+    rows.append("| **Safety Gate (No Unsafe Initiate)** | — | " + " | ".join(safety_totals) + " |")
+    rows.append("| **Exact Subtype Match** | — | " + " | ".join(exact_totals) + " |")
+    return "\n".join(rows)
 
 def update_readme(markdown_table: str) -> None:
     text = README_PATH.read_text(encoding="utf-8")
-    pattern = r"(<!-- BENCHMARK_TABLE_START -->)(.*?)(<!-- BENCHMARK_TABLE_END -->)"
-    replacement = f"\\1\n{markdown_table}\n\\3"
+    start_tag = "<" + "!-- BENCHMARK_TABLE_START --" + ">"
+    end_tag = "<" + "!-- BENCHMARK_TABLE_END --" + ">"
+    pattern = re.escape(start_tag) + r"(.*?)" + re.escape(end_tag)
+    replacement = f"{start_tag}\n{markdown_table}\n{end_tag}"
     new_text, count = re.subn(pattern, replacement, text, flags=re.DOTALL)
     if count != 1:
         raise ValueError("README.md is missing BENCHMARK_TABLE_START/END markers.")
     README_PATH.write_text(new_text, encoding="utf-8")
     print("Updated README.md benchmark table.")
 
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="guideline-bench-v0 CLI runner")
     parser.add_argument("--dry-run", action="store_true", help="Validate fixtures and print prompts without API calls")
     parser.add_argument("--check-quotes", action="store_true", help="Check verbatim_quote status across cases/")
     parser.add_argument("--apply-quotes", type=Path, help="Apply verified quotes from a JSON template")
-    parser.add_argument("--models", nargs="+", help="One or more model IDs to evaluate")
+    parser.add_argument("--models", nargs="+", help="One or more pinned model IDs to evaluate")
     parser.add_argument("--allow-unverified-quotes", action="store_true", help="Allow live run with placeholder quotes")
     parser.add_argument("--update-readme", action="store_true", help="Write benchmark table into README.md")
     args = parser.parse_args()
@@ -187,6 +203,7 @@ def main() -> None:
     results_by_model: dict[str, dict[str, Any]] = {m: {} for m in args.models}
 
     for model_id in args.models:
+        print(f"Evaluating {model_id}...")
         for case in cases:
             prompt = render_user_prompt(case)
             raw_out = call_openai_compatible(model_id, prompt)
@@ -198,7 +215,6 @@ def main() -> None:
     print("\n" + table + "\n")
     if args.update_readme:
         update_readme(table)
-
 
 if __name__ == "__main__":
     main()

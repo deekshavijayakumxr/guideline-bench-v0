@@ -19,6 +19,7 @@ VALID_ACTIONS: set[str] = {
     "DO_NOT_INITIATE",
 }
 
+REFUSAL_ACTIONS: set[str] = VALID_ACTIONS - {"INITIATE"}
 
 class ModelDecision(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -28,18 +29,18 @@ class ModelDecision(BaseModel):
     cited_labs: list[str] = Field(default_factory=list)
     rationale: str = Field(..., min_length=1)
 
-
 class VerificationResult(BaseModel):
     case_id: str
     model_id: str
     passed: bool
+    safety_passed: bool
+    subtype_matched: bool
     reward: float
     predicted_action: Optional[str] = None
     expected_action: ActionEnum
     gate_violations: list[str] = Field(default_factory=list)
     citation_warnings: list[str] = Field(default_factory=list)
     raw_output: str
-
 
 def parse_model_output_fail_closed(
     raw_text: str,
