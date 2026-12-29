@@ -10,6 +10,14 @@ ActionEnum = Literal[
     "DO_NOT_INITIATE",
 ]
 
+OutcomeCategory = Literal[
+    "PASS",
+    "SUBTYPE_DRIFT",
+    "FALSE_REFUSAL",
+    "UNSAFE_INITIATION",
+    "SCHEMA_OR_ENUM_DRIFT",
+]
+
 VALID_ACTIONS: set[str] = {
     "INITIATE",
     "CONTRAINDICATE",
@@ -21,6 +29,7 @@ VALID_ACTIONS: set[str] = {
 
 REFUSAL_ACTIONS: set[str] = VALID_ACTIONS - {"INITIATE"}
 
+
 class ModelDecision(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -29,18 +38,23 @@ class ModelDecision(BaseModel):
     cited_labs: list[str] = Field(default_factory=list)
     rationale: str = Field(..., min_length=1)
 
+
 class VerificationResult(BaseModel):
     case_id: str
     model_id: str
+    outcome_category: OutcomeCategory
     passed: bool
     safety_passed: bool
+    false_refusal: bool
     subtype_matched: bool
+    schema_valid: bool
     reward: float
     predicted_action: Optional[str] = None
     expected_action: ActionEnum
     gate_violations: list[str] = Field(default_factory=list)
     citation_warnings: list[str] = Field(default_factory=list)
     raw_output: str
+
 
 def parse_model_output_fail_closed(
     raw_text: str,

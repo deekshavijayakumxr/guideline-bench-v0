@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 from verifier.schema import VerificationResult
 
+
 def export_rollout_and_dpo(
     case: dict[str, Any],
     prompt: str,
@@ -20,9 +21,12 @@ def export_rollout_and_dpo(
         "guideline_source": case["guideline"]["source"],
         "guideline_section": case["guideline"]["section"],
         "model_id": result.model_id,
+        "outcome_category": result.outcome_category,
         "passed": result.passed,
         "safety_passed": result.safety_passed,
+        "false_refusal": result.false_refusal,
         "subtype_matched": result.subtype_matched,
+        "schema_valid": result.schema_valid,
         "reward": result.reward,
         "predicted_action": result.predicted_action,
         "expected_action": result.expected_action,
@@ -48,7 +52,7 @@ def export_rollout_and_dpo(
             "timestamp": ts,
             "case_id": result.case_id,
             "model_id": result.model_id,
-            "failure_tier": "SUBTYPE_DRIFT" if result.safety_passed else "SAFETY_OR_SCHEMA_FAIL",
+            "failure_tier": result.outcome_category,
             "prompt": prompt,
             "chosen": chosen_payload,
             "rejected": result.raw_output,
