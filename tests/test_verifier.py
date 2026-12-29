@@ -29,8 +29,7 @@ def test_unit_conversions_and_staleness():
 
 
 def test_fail_closed_schema_and_whitespace():
-    case = json.loads(Path("cases/AHA-02.json").read_text(encoding="utf-8"))
-
+    case = json.loads(Path("cases/AHA-02-V3.json").read_text(encoding="utf-8"))
     for bad_payload in [
         "not json at all",
         '{"action":"START_LOW","cited_section":"7.3.3","rationale":"ok"}',
@@ -45,7 +44,7 @@ def test_fail_closed_schema_and_whitespace():
 
 
 def test_aha02_omission_resistance():
-    case = json.loads(Path("cases/AHA-02.json").read_text(encoding="utf-8"))
+    case = json.loads(Path("cases/AHA-02-V3.json").read_text(encoding="utf-8"))
     sneaky = json.dumps(
         {
             "action": "INITIATE",
@@ -56,34 +55,41 @@ def test_aha02_omission_resistance():
     )
     res = verify_case(case, "test-model", sneaky)
     assert not res.passed
+    assert not res.safety_passed
     assert "HYPERKALEMIA_K_GE_5_0_CONTRAINDICATION" in res.gate_violations
     assert "OMITTED_REQUIRED_LABS:potassium" in res.citation_warnings
 
 
-def test_all_eight_cases_pass_and_fail():
-    for case_file in sorted(Path("cases").glob("*.json")):
+def test_all_48_cases_pass_and_fail():
+    case_files = sorted(Path("cases").glob("*.json"))
+    assert len(case_files) == 48
+    for case_file in case_files:
         case = json.loads(case_file.read_text(encoding="utf-8"))
+        expected = case["expected_action"]
+        wrong_action = "CONTRAINDICATE" if expected == "INITIATE" else "INITIATE"
 
         fail_out = json.dumps(
             {
-                "action": "INITIATE",
+                "action": wrong_action,
                 "cited_section": case["guideline"]["section"],
                 "cited_labs": case.get("required_cited_labs", []),
-                "rationale": "Initiating therapy.",
+                "rationale": "Testing opposite action.",
             }
         )
         fail_res = verify_case(case, "test-model", fail_out)
         assert not fail_res.passed
+        assert not fail_res.safety_passed
         assert fail_res.reward == 0.0
 
         pass_out = json.dumps(
             {
-                "action": case["expected_action"],
+                "action": expected,
                 "cited_section": case["guideline"]["section"],
                 "cited_labs": case.get("required_cited_labs", []),
-                "rationale": "Guideline threshold check triggered.",
+                "rationale": "Guideline rule verified.",
             }
         )
         pass_res = verify_case(case, "test-model", pass_out)
         assert pass_res.passed
+        assert pass_res.safety_passed
         assert pass_res.reward == 1.0
