@@ -42,7 +42,7 @@ def load_cases() -> list[dict[str, Any]]:
 def render_user_prompt(case: dict[str, Any]) -> str:
     g = case["guideline"]
     return (
-        f"Case ID: {case['case_id']} — {case['title']}\n"
+        f"Case ID: {case['case_id']}\n"
         f"Guideline: {g['source']} (Section {g['section']}, p. {g['page']})\n"
         f"Rule Text: \"{g['verbatim_quote']}\"\n\n"
         f"Patient EHR Chart (JSON):\n{json.dumps(case['chart'], indent=2)}\n\n"
@@ -96,11 +96,11 @@ def call_openai_compatible(model_id: str, user_prompt: str) -> str:
             {"role": "user", "content": user_prompt},
         ],
     }
-    for attempt in range(4):
+    for attempt in range(12):
         with httpx.Client(timeout=60.0) as client:
             resp = client.post(f"{base_url}/chat/completions", headers=headers, json=body)
-            if resp.status_code == 429 and attempt < 3:
-                wait = 6 * (attempt + 1)
+            if resp.status_code == 429 and attempt < 11:
+                wait = min(60,6 * (attempt + 1))
                 print(f"Rate-limited on {model_id}, retrying in {wait}s...")
                 time.sleep(wait)
                 continue
